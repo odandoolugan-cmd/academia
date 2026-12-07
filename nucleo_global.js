@@ -1,8 +1,8 @@
-// 🧬 NÚCLEO GLOBAL V2.0: SETUN 1958 + BITNET + Sincronización DOM + Radar SVG
+// 🧬 NÚCLEO GLOBAL V3.0: SETUN 1958 + BITNET + SINCRONIZACIÓN DOM + RADAR SVG
 (function() {
-    console.log("🧬 Núcleo Global V2.0 cargado. Sincronización y Radar activos.");
+    console.log("🧬 Núcleo Global V3.0 cargado. Sincronización profunda con el DOM.");
 
-    // 1. LÓGICA TERNARIA (SETUN 1958) - Sin cambios
+    // 1. LÓGICA TERNARIA (SETUN 1958)
     window.SetunCore = {
         ternario: function(valor, bajo, alto) {
             if (valor <= bajo) return -1;
@@ -32,7 +32,7 @@
         }
     };
 
-    // 2. RED NEURONAL (BITNET) - Sin cambios
+    // 2. RED NEURONAL (BITNET)
     window.BitNetCore = {
         evaluar: function(datos) {
             let input = [];
@@ -57,16 +57,22 @@
     // 3. SINCRONIZACIÓN CON EL DOM DE CADA PÁGINA
     function obtenerDatosDelDOM() {
         const path = window.location.pathname.toLowerCase();
-        const title = document.title;
         let datos = {};
         let fuente = "Datos simulados";
 
         // Función auxiliar para contar elementos
         const count = (selector) => document.querySelectorAll(selector).length;
-        // Función auxiliar para contar palabras en el body
-        const wordCount = () => (document.body.innerText.match(/\b\w+\b/g) || []).length;
-        // Función auxiliar para medir longitud de un elemento
-        const textLength = (selector) => (document.querySelector(selector)?.innerText.length || 0);
+        // Función auxiliar para contar palabras en un selector
+        const wordCount = (selector = 'body') => {
+            const el = document.querySelector(selector);
+            if (!el) return 0;
+            return (el.innerText.match(/\b\w+\b/g) || []).length;
+        };
+        // Función auxiliar para medir longitud de texto
+        const textLength = (selector) => {
+            const el = document.querySelector(selector);
+            return el ? el.innerText.length : 0;
+        };
 
         // NEWTRAL (Análisis de noticias)
         if (path.includes('newtral')) {
@@ -140,7 +146,6 @@
         }
         // PRO-SCOUT
         else if (path.includes('pro-scout') || path.includes('scout')) {
-            // Pro-scout ya tiene sus datos reales, pero podemos usar el DOM como fallback
             datos = {
                 secciones: Math.min(100, count('.widget') * 10),
                 tarjetas: Math.min(100, count('.player-card-big') * 20),
@@ -257,7 +262,7 @@
             } else {
                 container.prepend(panel);
             }
-            console.log("🧬 Panel del Núcleo Global V2.0 inyectado con datos reales del DOM.");
+            console.log("🧬 Panel del Núcleo Global V3.0 inyectado con datos reales del DOM.");
         }, 1500);
     });
 })();
