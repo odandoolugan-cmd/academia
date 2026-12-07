@@ -1,8 +1,8 @@
-// 🧬 NÚCLEO GLOBAL ADAPTATIVO: SETUN 1958 + BITNET
+// 🧬 NÚCLEO GLOBAL ADAPTATIVO: SETUN 1958 + BITNET (Variables por página)
 (function() {
     console.log("🧬 Núcleo Global cargado. Setun + BitNet listos.");
 
-    // 1. LÓGICA TERNARIA (SETUN 1958)
+    // 1. LÓGICA TERNARIA (SETUN 1958) - Sin cambios
     window.SetunCore = {
         ternario: function(valor, bajo, alto) {
             if (valor <= bajo) return -1;
@@ -32,7 +32,7 @@
         }
     };
 
-    // 2. RED NEURONAL (BITNET)
+    // 2. RED NEURONAL (BITNET) - Sin cambios
     window.BitNetCore = {
         evaluar: function(datos) {
             let input = [];
@@ -54,58 +54,103 @@
         }
     };
 
-    // 3. DETECCIÓN DE DATOS SEGÚN LA PÁGINA
+    // 3. DETECCIÓN DE VARIABLES POR PÁGINA
     function obtenerDatosPagina() {
         const path = window.location.pathname.toLowerCase();
         const title = document.title.toLowerCase();
         
-        // Datos genéricos por defecto
+        // Variables por defecto (si no coincide ninguna)
         let datos = { v1: 70, v2: 65, v3: 80, v4: 60 };
         let fuente = "Datos simulados";
 
-        // NEWTRAL: Análisis de noticias
+        // NEWTRAL (Análisis de noticias)
         if (path.includes('newtral')) {
-            datos = { precision: 85, sesgo: 30, verificacion: 90, fuentes: 75 };
-            fuente = "Análisis de noticias";
+            datos = { 
+                precision: 85, 
+                sesgo: 30, 
+                verificacion: 90, 
+                fuentes: 75 
+            };
+            fuente = "Análisis de noticias (Newtral)";
         }
-        // SOCIEDAD-: Análisis social
+        // SOCIEDAD- (Filosofía / Sociedad)
         else if (path.includes('sociedad')) {
-            datos = { cohesion: 70, diversidad: 80, conflictos: 40, participacion: 65 };
-            fuente = "Análisis social";
+            datos = { 
+                cohesion: 75, 
+                diversidad: 85, 
+                conflictos: 40, 
+                participacion: 65 
+            };
+            fuente = "Análisis social (Sociedad-)";
         }
-        // NEXTMOON-AI: Análisis IA
+        // NEXTMOON-AI (Inteligencia Artificial)
         else if (path.includes('nextmoon')) {
-            datos = { innovacion: 90, precision: 85, velocidad: 75, adopcion: 60 };
-            fuente = "Análisis de IA";
+            datos = { 
+                innovacion: 90, 
+                precision: 85, 
+                velocidad: 75, 
+                adopcion: 60 
+            };
+            fuente = "Análisis de IA (Nextmoon-AI)";
         }
-        // LIDERAZGO: Análisis de liderazgo
+        // LIDERAZGO
         else if (path.includes('liderazgo')) {
-            datos = { carisma: 80, vision: 85, empatia: 70, decision: 75 };
+            datos = { 
+                carisma: 80, 
+                vision: 85, 
+                empatia: 70, 
+                decision: 75 
+            };
             fuente = "Análisis de liderazgo";
         }
-        // ACADEMIA: Análisis académico
+        // ACADEMIA
         else if (path.includes('academia')) {
-            datos = { rigor: 90, originalidad: 75, claridad: 80, impacto: 70 };
+            datos = { 
+                rigor: 90, 
+                originalidad: 75, 
+                claridad: 80, 
+                impacto: 70 
+            };
             fuente = "Análisis académico";
         }
-        // HUMANIZE-DEEP: Análisis de textos
+        // HUMANIZE-DEEP
         else if (path.includes('humanize')) {
-            datos = { humanidad: 85, fluidez: 80, coherencia: 75, creatividad: 70 };
+            datos = { 
+                humanidad: 85, 
+                fluidez: 80, 
+                coherencia: 75, 
+                creatividad: 70 
+            };
             fuente = "Análisis de humanización";
         }
-        // RADIO-: Análisis de audio
+        // RADIO-
         else if (path.includes('radio')) {
-            datos = { calidad: 80, claridad: 85, ritmo: 75, engagement: 70 };
-            fuente = "Análisis de audio";
+            datos = { 
+                calidad: 80, 
+                claridad: 85, 
+                ritmo: 75, 
+                engagement: 70 
+            };
+            fuente = "Análisis de audio (Radio-)";
         }
-        // PRO-SCOUT: Análisis de jugadores (ya tiene su propio sistema)
+        // PRO-SCOUT
         else if (path.includes('pro-scout') || path.includes('scout')) {
-            datos = { overall: 82, goles: 17, asistencias: 15, ritmo: 82 };
-            fuente = "Análisis de jugador";
+            datos = { 
+                overall: 82, 
+                goles: 17, 
+                asistencias: 15, 
+                ritmo: 82 
+            };
+            fuente = "Análisis de jugador (Pro-Scout)";
         }
-        // ROOT (odandoolugan-cmd.github.io)
+        // ROOT (Página principal)
         else {
-            datos = { v1: 75, v2: 70, v3: 85, v4: 65 };
+            datos = { 
+                v1: 75, 
+                v2: 70, 
+                v3: 85, 
+                v4: 65 
+            };
             fuente = "Página principal";
         }
         
