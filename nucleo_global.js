@@ -1,6 +1,6 @@
-// 🧬 NÚCLEO GLOBAL ADAPTATIVO: SETUN 1958 + BITNET (Variables por página)
+// 🧬 NÚCLEO GLOBAL V2.0: SETUN 1958 + BITNET + Sincronización DOM + Radar SVG
 (function() {
-    console.log("🧬 Núcleo Global cargado. Setun + BitNet listos.");
+    console.log("🧬 Núcleo Global V2.0 cargado. Sincronización y Radar activos.");
 
     // 1. LÓGICA TERNARIA (SETUN 1958) - Sin cambios
     window.SetunCore = {
@@ -54,143 +54,196 @@
         }
     };
 
-    // 3. DETECCIÓN DE VARIABLES POR PÁGINA
-    function obtenerDatosPagina() {
+    // 3. SINCRONIZACIÓN CON EL DOM DE CADA PÁGINA
+    function obtenerDatosDelDOM() {
         const path = window.location.pathname.toLowerCase();
-        const title = document.title.toLowerCase();
-        
-        // Variables por defecto (si no coincide ninguna)
-        let datos = { v1: 70, v2: 65, v3: 80, v4: 60 };
+        const title = document.title;
+        let datos = {};
         let fuente = "Datos simulados";
+
+        // Función auxiliar para contar elementos
+        const count = (selector) => document.querySelectorAll(selector).length;
+        // Función auxiliar para contar palabras en el body
+        const wordCount = () => (document.body.innerText.match(/\b\w+\b/g) || []).length;
+        // Función auxiliar para medir longitud de un elemento
+        const textLength = (selector) => (document.querySelector(selector)?.innerText.length || 0);
 
         // NEWTRAL (Análisis de noticias)
         if (path.includes('newtral')) {
-            datos = { 
-                precision: 85, 
-                sesgo: 30, 
-                verificacion: 90, 
-                fuentes: 75 
+            datos = {
+                titulares: Math.min(100, count('h2, h3') * 10),
+                longitud: Math.min(100, Math.floor(wordCount() / 50)),
+                imagenes: Math.min(100, count('img') * 5),
+                enlaces: Math.min(100, count('a') * 2)
             };
-            fuente = "Análisis de noticias (Newtral)";
+            fuente = "Análisis de noticias (DOM)";
         }
-        // SOCIEDAD- (Filosofía / Sociedad)
+        // SOCIEDAD-
         else if (path.includes('sociedad')) {
-            datos = { 
-                cohesion: 75, 
-                diversidad: 85, 
-                conflictos: 40, 
-                participacion: 65 
+            datos = {
+                citas: Math.min(100, count('blockquote, .quote') * 15),
+                filosofos: Math.min(100, count('li, .filosofo') * 3),
+                longitud: Math.min(100, Math.floor(wordCount() / 50)),
+                imagenes: Math.min(100, count('img') * 5)
             };
-            fuente = "Análisis social (Sociedad-)";
+            fuente = "Análisis social (DOM)";
         }
-        // NEXTMOON-AI (Inteligencia Artificial)
+        // NEXTMOON-AI
         else if (path.includes('nextmoon')) {
-            datos = { 
-                innovacion: 90, 
-                precision: 85, 
-                velocidad: 75, 
-                adopcion: 60 
+            datos = {
+                secciones: Math.min(100, count('section, .card') * 10),
+                longitud: Math.min(100, Math.floor(wordCount() / 50)),
+                botones: Math.min(100, count('button') * 5),
+                graficos: Math.min(100, count('canvas, svg') * 20)
             };
-            fuente = "Análisis de IA (Nextmoon-AI)";
+            fuente = "Análisis de IA (DOM)";
         }
         // LIDERAZGO
         else if (path.includes('liderazgo')) {
-            datos = { 
-                carisma: 80, 
-                vision: 85, 
-                empatia: 70, 
-                decision: 75 
+            datos = {
+                secciones: Math.min(100, count('h2, h3') * 10),
+                longitud: Math.min(100, Math.floor(wordCount() / 50)),
+                listas: Math.min(100, count('ul, ol') * 10),
+                imagenes: Math.min(100, count('img') * 5)
             };
-            fuente = "Análisis de liderazgo";
+            fuente = "Análisis de liderazgo (DOM)";
         }
         // ACADEMIA
         else if (path.includes('academia')) {
-            datos = { 
-                rigor: 90, 
-                originalidad: 75, 
-                claridad: 80, 
-                impacto: 70 
+            datos = {
+                articulos: Math.min(100, count('article, .paper') * 15),
+                longitud: Math.min(100, Math.floor(wordCount() / 50)),
+                formulas: Math.min(100, count('math, .formula') * 20),
+                referencias: Math.min(100, count('cite, .ref') * 10)
             };
-            fuente = "Análisis académico";
+            fuente = "Análisis académico (DOM)";
         }
         // HUMANIZE-DEEP
         else if (path.includes('humanize')) {
-            datos = { 
-                humanidad: 85, 
-                fluidez: 80, 
-                coherencia: 75, 
-                creatividad: 70 
+            datos = {
+                parrafos: Math.min(100, count('p') * 5),
+                longitud: Math.min(100, Math.floor(wordCount() / 50)),
+                listas: Math.min(100, count('li') * 3),
+                negritas: Math.min(100, count('strong, b') * 5)
             };
-            fuente = "Análisis de humanización";
+            fuente = "Análisis de humanización (DOM)";
         }
         // RADIO-
         else if (path.includes('radio')) {
-            datos = { 
-                calidad: 80, 
-                claridad: 85, 
-                ritmo: 75, 
-                engagement: 70 
+            datos = {
+                reproductores: Math.min(100, count('audio, video') * 20),
+                longitud: Math.min(100, Math.floor(wordCount() / 50)),
+                botones: Math.min(100, count('button') * 5),
+                listas: Math.min(100, count('ul, ol') * 10)
             };
-            fuente = "Análisis de audio (Radio-)";
+            fuente = "Análisis de audio (DOM)";
         }
         // PRO-SCOUT
         else if (path.includes('pro-scout') || path.includes('scout')) {
-            datos = { 
-                overall: 82, 
-                goles: 17, 
-                asistencias: 15, 
-                ritmo: 82 
+            // Pro-scout ya tiene sus datos reales, pero podemos usar el DOM como fallback
+            datos = {
+                secciones: Math.min(100, count('.widget') * 10),
+                tarjetas: Math.min(100, count('.player-card-big') * 20),
+                botones: Math.min(100, count('button') * 5),
+                longitud: Math.min(100, Math.floor(wordCount() / 50))
             };
-            fuente = "Análisis de jugador (Pro-Scout)";
+            fuente = "Análisis de jugador (DOM)";
         }
-        // ROOT (Página principal)
+        // ROOT
         else {
-            datos = { 
-                v1: 75, 
-                v2: 70, 
-                v3: 85, 
-                v4: 65 
+            datos = {
+                secciones: Math.min(100, count('section, .card') * 10),
+                longitud: Math.min(100, Math.floor(wordCount() / 50)),
+                enlaces: Math.min(100, count('a') * 2),
+                imagenes: Math.min(100, count('img') * 5)
             };
-            fuente = "Página principal";
+            fuente = "Página principal (DOM)";
         }
-        
+
         return { datos, fuente };
     }
 
-    // 4. INYECCIÓN AUTOMÁTICA EN LA PÁGINA
+    // 4. GENERACIÓN DEL GRÁFICO DE RADAR SVG
+    function generarRadarSVG(datos) {
+        const keys = Object.keys(datos).slice(0, 5);
+        const values = Object.values(datos).slice(0, 5);
+        const cx = 60, cy = 60, radio = 40;
+        const numEjes = keys.length;
+        let puntos = '';
+        let ejes = '';
+        let etiquetas = '';
+
+        keys.forEach((key, i) => {
+            const angulo = (Math.PI * 2 * i) / numEjes - Math.PI / 2;
+            const ratio = (values[i] || 0) / 100;
+            const x = cx + Math.cos(angulo) * radio * ratio;
+            const y = cy + Math.sin(angulo) * radio * ratio;
+            puntos += `${x},${y} `;
+            
+            const xEje = cx + Math.cos(angulo) * radio;
+            const yEje = cy + Math.sin(angulo) * radio;
+            ejes += `M${cx},${cy} L${xEje},${yEje} `;
+            
+            const xLabel = cx + Math.cos(angulo) * (radio + 15);
+            const yLabel = cy + Math.sin(angulo) * (radio + 15);
+            etiquetas += `<text x="${xLabel}" y="${yLabel}" fill="#94a3b8" font-size="6" text-anchor="middle" dominant-baseline="middle">${key}</text>`;
+        });
+
+        return `
+        <svg width="120" height="120" viewBox="0 0 120 120" style="background:rgba(0,0,0,0.2);border-radius:8px;">
+            <path d="${ejes}" stroke="#334155" stroke-width="0.5" fill="none"/>
+            <circle cx="${cx}" cy="${cy}" r="${radio * 0.25}" stroke="#334155" stroke-width="0.3" fill="none"/>
+            <circle cx="${cx}" cy="${cy}" r="${radio * 0.5}" stroke="#334155" stroke-width="0.3" fill="none"/>
+            <circle cx="${cx}" cy="${cy}" r="${radio * 0.75}" stroke="#334155" stroke-width="0.3" fill="none"/>
+            <polygon points="${puntos}" fill="rgba(16,185,129,0.2)" stroke="#10b981" stroke-width="1.5"/>
+            ${etiquetas}
+        </svg>`;
+    }
+
+    // 5. INYECCIÓN DEL PANEL
     document.addEventListener('DOMContentLoaded', function() {
         setTimeout(function() {
             const container = document.querySelector('main') || document.querySelector('.container') || document.body;
             if (!container) return;
 
-            const { datos, fuente } = obtenerDatosPagina();
+            const { datos, fuente } = obtenerDatosDelDOM();
             const setun = window.SetunCore.inferencia(datos);
             const bitnet = window.BitNetCore.evaluar(datos);
+            const radarSVG = generarRadarSVG(datos);
 
             const panel = document.createElement('div');
             panel.id = 'nucleo-global-panel';
             panel.style.cssText = `
                 margin-top: 20px; padding: 15px; border-radius: 10px;
-                background: rgba(15, 23, 42, 0.9); border: 2px solid #8b5cf6;
+                background: rgba(15, 23, 42, 0.95); border: 2px solid #8b5cf6;
                 font-family: 'Courier New', monospace; color: #ecfdf5;
-                box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+                box-shadow: 0 0 25px rgba(139, 92, 246, 0.4);
+                animation: fadeIn 0.5s ease-in-out;
             `;
+            
+            // Añadir animación
+            const style = document.createElement('style');
+            style.innerHTML = `@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }`;
+            document.head.appendChild(style);
 
             panel.innerHTML = `
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
                     <span style="font-size:0.8rem; color:#94a3b8; text-transform:uppercase;">🧬 NÚCLEO SETUN 1958 + BITNET</span>
                     <span style="font-size:0.6rem; color:#8b5cf6;">■ ONLINE</span>
                 </div>
-                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
-                    <div style="background:rgba(0,0,0,0.3); padding:8px; border-radius:6px;">
+                <div style="display:flex; gap:10px;">
+                    <div style="flex:1; background:rgba(0,0,0,0.3); padding:8px; border-radius:6px;">
                         <div style="font-size:0.6rem; color:#94a3b8;">SETUN (TERNARIO)</div>
                         <div style="font-size:1rem; font-weight:bold; color:${setun.color};">${setun.decision}</div>
                         <div style="font-size:0.55rem; color:#64748b;">Señales: [${setun.senales.join(' | ')}]</div>
                     </div>
-                    <div style="background:rgba(0,0,0,0.3); padding:8px; border-radius:6px;">
+                    <div style="flex:1; background:rgba(0,0,0,0.3); padding:8px; border-radius:6px;">
                         <div style="font-size:0.6rem; color:#94a3b8;">BITNET (RED NEURONAL)</div>
                         <div style="font-size:1rem; font-weight:bold; color:${bitnet.color};">${bitnet.clase} (Nivel ${bitnet.nivel})</div>
                         <div style="font-size:0.55rem; color:#64748b;">Vector: [${bitnet.input.join(' | ')}]</div>
+                    </div>
+                    <div style="flex:0 0 120px; display:flex; align-items:center; justify-content:center;">
+                        ${radarSVG}
                     </div>
                 </div>
                 <div style="margin-top:10px; font-size:0.55rem; color:#64748b; border-top:1px solid #334155; padding-top:6px;">
@@ -204,7 +257,7 @@
             } else {
                 container.prepend(panel);
             }
-            console.log("🧬 Panel del Núcleo Global inyectado con datos de " + fuente);
+            console.log("🧬 Panel del Núcleo Global V2.0 inyectado con datos reales del DOM.");
         }, 1500);
     });
 })();
