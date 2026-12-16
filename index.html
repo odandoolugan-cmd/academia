@@ -3590,5 +3590,15 @@ if (window.EvoGlobal) {
 }
 </script>
 
+
+<script>
+if (window.EvoGlobal) {
+  EvoGlobal.obtenerConfig().then(cfg => {
+    window.EVO_CONFIG = cfg || {};
+    console.log('🧬 Config global cargada:', window.EVO_CONFIG);
+  }).catch(console.warn);
+}
+</script>
+
 </body>
 </html>
