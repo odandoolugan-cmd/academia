@@ -3612,5 +3612,22 @@ if (window.EvoGlobal && !window.registrarExitoOpcional) {
 }
 </script>
 
+
+<script>
+// Fallback global con Agent-Reach para webs sin lógica IA local
+if (window.EvoGlobal && !window.agentReachGlobal) {
+  window.agentReachGlobal = async (tema) => {
+    try {
+      const r = await EvoGlobal.buscarAgentReach(tema || 'Ecuador');
+      console.log('🔌 Agent-Reach global:', r.total, 'noticias en', r.ms, 'ms');
+      return r;
+    } catch (e) {
+      console.warn('Agent-Reach global falló:', e);
+      return { noticias: [], total: 0 };
+    }
+  };
+}
+</script>
+
 </body>
 </html>
