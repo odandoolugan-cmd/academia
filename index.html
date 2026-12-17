@@ -3600,5 +3600,17 @@ if (window.EvoGlobal) {
 }
 </script>
 
+
+<script>
+// Helper de autoevolución: si esta web llega a usar proveedores IA, llamar:
+//   EvoGlobal.registrarExito(nombreProveedor, exito, latenciaMs)
+// Ejemplo: EvoGlobal.registrarExito("Mistral AI", true, 1200);
+if (window.EvoGlobal && !window.registrarExitoOpcional) {
+  window.registrarExitoOpcional = (prov, exito, ms) => {
+    if (window.EvoGlobal) return EvoGlobal.registrarExito(prov, exito, ms);
+  };
+}
+</script>
+
 </body>
 </html>
