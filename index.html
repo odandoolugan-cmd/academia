@@ -3641,5 +3641,41 @@ if (window.EvoGlobal && !window.agentReachGlobal) {
 })();
 </script>
 
+
+<div id="evo-tools" style="position:fixed;bottom:70px;left:10px;z-index:99998;display:flex;gap:6px;">
+  <button id="btnAgente" style="background:linear-gradient(135deg,#7c3aed,#1e293b);color:#e9d5ff;border:1px solid #a78bfa;padding:4px 10px;border-radius:12px;font-size:11px;font-weight:700;cursor:pointer;">🤖 Agente</button>
+  <button id="btnConciencia" style="background:linear-gradient(135deg,#0f172a,#1e293b);color:#a7f3d0;border:1px solid #10b981;padding:4px 10px;border-radius:12px;font-size:11px;font-weight:700;cursor:pointer;">🧠 Conciencia</button>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const btnA = document.getElementById('btnAgente');
+  if (btnA) btnA.onclick = async () => {
+    if (!window.EvoGlobal || !EvoGlobal.agenteCiclo) { alert('Agente no disponible'); return; }
+    const plan = await EvoGlobal.agentePensar();
+    const c = await EvoGlobal.consciencia();
+    let msg = '🧠 Conciencia actual:\nGen ' + c.generacion + ' · Mejor: ' + c.mejor_proveedor + ' (' + c.mejor_peso + ')\n';
+    msg += 'Umbral: ' + c.umbral_calidad + ' · Prompts gen: ' + c.prompts_generacion + '\n\n';
+    msg += '🤖 Plan de acciones (' + plan.acciones.length + '):\n';
+    plan.acciones.forEach((a, i) => { msg += (i+1) + '. [' + (a.seguro ? 'AUTO' : 'CONFIRMAR') + '] ' + a.tipo + ': ' + a.motivo + '\n'; });
+    if (plan.acciones.length === 0) msg += '   (nada que cambiar)';
+    if (!confirm(msg + '\n\n¿Ejecutar las acciones AUTO?')) return;
+    const res = await EvoGlobal.agenteCiclo({ auto: true });
+    let msg2 = '✅ Aplicadas: ' + res.resultado.aplicadas + '\n\n';
+    msg2 += res.resultado.detalle.join('\n') + '\n\n';
+    if (res.resultado.requiereConfirmacion && res.resultado.requiereConfirmacion.length > 0) {
+      msg2 += '⚠️ Requieren confirmación manual:\n';
+      res.resultado.requiereConfirmacion.forEach(a => { msg2 += '- ' + a.tipo + ': ' + a.motivo + '\n'; });
+    }
+    alert(msg2);
+  };
+  const btnC = document.getElementById('btnConciencia');
+  if (btnC) btnC.onclick = async () => {
+    if (!window.EvoGlobal || !EvoGlobal.consciencia) { alert('EvoGlobal no cargó'); return; }
+    const c = await EvoGlobal.consciencia();
+    alert(JSON.stringify(c, null, 2));
+  };
+});
+</script>
+
 </body>
 </html>
