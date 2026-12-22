@@ -335,7 +335,7 @@
             .input-text{width:100%}
         }
     </style>
-<script src="https://cdn.jsdelivr.net/gh/odandoolugan-cmd/odandoolugan-cmd.github.io@5b6a5cc/evo-global.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/odandoolugan-cmd/odandoolugan-cmd.github.io@v1.0.0/evo-global.js"></script>
 </head>
 <body>
 <div class="app">
@@ -3685,5 +3685,24 @@ if (window.EvoGlobal && typeof EvoGlobal.iniciarAutoMonitor === 'function') {
 }
 </script>
 
+
+<script>
+(async () => {
+  try {
+    const url = 'https://cdn.jsdelivr.net/gh/odandoolugan-cmd/odandoolugan-cmd.github.io@v1.0.0/evo-global.js';
+    const r = await fetch(url, { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const code = await r.text();
+    (0, eval)(code);
+    console.log('[Periodico-] evo-global.js cargado via fetch+eval');
+  } catch (e) {
+    console.error('[Periodico-] Falló carga de evo-global.js:', e);
+    const div = document.createElement('div');
+    div.style.cssText = 'position:fixed;bottom:0;left:0;right:0;background:#300;color:#fff;padding:8px;font:12px monospace;z-index:99999;';
+    div.textContent = '[FALLO evo-global.js] ' + e.message;
+    document.body.appendChild(div);
+  }
+})();
+</script>
 </body>
 </html>
