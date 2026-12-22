@@ -3650,7 +3650,18 @@ if (window.EvoGlobal && !window.agentReachGlobal) {
 document.addEventListener('DOMContentLoaded', () => {
   const btnA = document.getElementById('btnAgente');
   if (btnA) btnA.onclick = async () => {
-    if (!window.EvoGlobal || !EvoGlobal.agenteCiclo) { alert('Agente no disponible'); return; }
+    // Esperar hasta 15s a que evo-global.js cargue agenteCiclo
+  {
+    const inicio = Date.now();
+    while (Date.now() - inicio < 15000) {
+      if (window.EvoGlobal && typeof window.EvoGlobal.agenteCiclo === 'function') break;
+      await new Promise(r => setTimeout(r, 200));
+    }
+    if (!window.EvoGlobal || typeof window.EvoGlobal.agenteCiclo !== 'function') {
+      alert('Agente no disponible aún (evo-global.js no cargó agenteCiclo en 15s)');
+      return;
+    }
+  }
     const plan = await EvoGlobal.agentePensar();
     const c = await EvoGlobal.consciencia();
     let msg = '🧠 Conciencia actual:\nGen ' + c.generacion + ' · Mejor: ' + c.mejor_proveedor + ' (' + c.mejor_peso + ')\n';
