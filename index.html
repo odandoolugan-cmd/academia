@@ -3715,5 +3715,39 @@ if (window.EvoGlobal && typeof EvoGlobal.iniciarAutoMonitor === 'function') {
   }
 })();
 </script>
+
+<button id="btnProponerCodigo" class="tool-btn-big" style="background:linear-gradient(135deg,#0ea5e9,#1e293b);color:#e0f2fe;border-color:#38bdf8;">🧬 Proponer código</button>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const btn = document.getElementById('btnProponerCodigo');
+  if (!btn) return;
+  btn.onclick = async () => {
+    const inicio = Date.now();
+    while (Date.now() - inicio < 15000) {
+      if (window.EvoGlobal && typeof window.EvoGlobal.agenteProponerCodigo === 'function') break;
+      await new Promise(r => setTimeout(r, 200));
+    }
+    if (!window.EvoGlobal || typeof window.EvoGlobal.agenteProponerCodigo !== 'function') {
+      alert('agenteProponerCodigo no disponible aún');
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = '🧬 Generando propuesta...';
+    try {
+      const res = await EvoGlobal.agenteProponerCodigo();
+      if (res.ok) {
+        alert('🧬 Propuesta generada:\n\n' + res.propuesta);
+      } else {
+        alert('❌ Error: ' + (res.error || 'desconocido'));
+      }
+    } catch (e) {
+      alert('❌ Error: ' + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '🧬 Proponer código';
+    }
+  };
+});
+</script>
 </body>
 </html>
