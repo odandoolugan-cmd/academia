@@ -958,7 +958,7 @@ async function llamarIA(messages, maxTokens = 3000) {
         actualizarProveedor(resultado.proveedor, IA_PROVEEDORES.find(p => p.nombre === resultado.proveedor)?.color);
         document.getElementById('multiIaStatus').textContent = `✅ ${resultado.proveedor}`;
         document.getElementById('multiIaStatus').className = 'ok';
-        Diagnostico.log(`🏆 GANADOR: ${resultado.proveedor} (${resultado.modelo})`, 'ok');
+        Diagnostico.log(`🏆 GANADOR: ${resultado.proveedor} (${resultado.modelo})`, 'ok'); if (window.EvoGlobal && EvoGlobal.registrarPaso) EvoGlobal.registrarPaso('IA', `${resultado.proveedor} (${resultado.modelo})`, 0);
         return resultado;
     } catch (e) {
         Diagnostico.log('Todos los proveedores IA fallaron', 'error');
