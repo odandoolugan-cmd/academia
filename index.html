@@ -725,7 +725,7 @@ await mod.default('./pkg/academia_wasm_bg.wasm?v=' + vCache);
             const v = mod.wasm_version ? mod.wasm_version() : 'unknown';
             const funcsBase = ['detectar_idioma_avanzado','detectar_muletillas_ia','detectar_pii','detectar_topicos','extract_authors_fast','extract_keywords','extract_ngramas','extraer_emails','extraer_entidades_nombradas','extraer_fechas','extraer_hashtags_menciones','extraer_numeros','extraer_urls','get_cache_size','get_cached_response','indice_flesch_espanol','indice_gunning_fog','longitud_media_oraciones','normalizar_texto','now_us','process_agent_context','process_text_full','resumir_texto','resumir_tfidf','sanitizar_texto','sentimiento_espanol','similitud_coseno','wasm_version'];
             const funcs = funcsBase.filter(f => typeof mod[f] === 'function');
-            console.log('WASM Rust cargado (v' + v + ') · ' + funcs.length + '/27 funciones activas');
+            console.log('WASM Rust cargado (v' + v + ') · ' + funcs.length + '/27 funciones activas'); if (window.EvoGlobal && EvoGlobal.registrarPaso) EvoGlobal.registrarPaso('WASM Rust', `${funcs.length}/40`, 0);
             document.getElementById('rustStatus').textContent = '✅ Activo';
             document.getElementById('rustStatus').className = 'ok';
             document.getElementById('rustFuncCount').textContent = funcs.length;
